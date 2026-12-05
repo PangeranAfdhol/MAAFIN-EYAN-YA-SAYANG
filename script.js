@@ -99,7 +99,7 @@ function revealApology() {
 // --- Game 1: Kuis Senyum ---
 function setupMoodBooster() {
     const quizData = [
-        { q: "Siapa sih yang paling cantik di dunia?", a: ["Ainiii", "Pasti Ainiii", "Ya jelas Aini Dongg 💖"] },
+        { q: "Siapa sih cewek yang paling cantik di dunia?", a: ["Ainiii", "Pasti Ainiii", "Ya jelas Aini Dongg 💖"] },
         { q: "Seberapa sayang Ayang ke Eyan?", a: ["Sayang banget", "Sayang pol", "Sayang bingits 😘"] },
         { q: "Kalau Eyan ngajak baikan, jawabannya ayang apa?", a: ["Mau banget", "Mau aja", "Mau bangett dongss🤗"] }
     ];

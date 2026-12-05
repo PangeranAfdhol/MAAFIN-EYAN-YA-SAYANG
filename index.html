@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maafin Eyan Yaa Aini Sayangg</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Audio -->
+    <audio id="bgMusic" loop>
+        <source src="/music/ssstik.io_1786705742165.mp3" type="audio/mpeg">
+    </audio>
+    <!-- Canvas Confetti for final surprise -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Character Companion -->
+        <div class="character-container" id="characterContainer">
+            <div class="character-body" id="characterBody">
+                <div class="eyes">
+                    <div class="eye left"></div>
+                    <div class="eye right"></div>
+                </div>
+                <div class="blush left"></div>
+                <div class="blush right"></div>
+                <div class="mouth" id="characterMouth"></div>
+            </div>
+            <div class="speech-bubble" id="characterSpeech">Haloo</div>
+        </div>
+
+        <!-- Music Toggle -->
+        <button id="musicToggle" class="btn-text" style="position: absolute; top: 10px; right: 10px; z-index: 100;">🎵</button>
+
+        <!-- Scene Manager Container -->
+        <main id="sceneContainer">
+            <!-- Scene 1: Intro -->
+            <section class="scene active" id="scene-intro">
+                <div class="card notification-card">
+                    <p class="fade-in">Alooww Ayanngg </p>
+                    <p class="fade-in delay-1">Eyaan disini</p>
+                    <p class="fade-in delay-2">Mau ngomong sesuatu Sama Ayaangg.</p>
+                    <button class="btn-primary" onclick="nextScene()">lanjut →</button>
+                </div>
+            </section>
+
+            <!-- Scene 2: Message 1 -->
+            <section class="scene" id="scene-message1">
+                <div class="card sticky-note" style="text-align: center;">
+                    <span class="pin"></span>
+                    <h3>Pertama-tama Eyan mau minta maaf sama ayang </h3>
+                    <p>Eyan tau eyan udah berbuat salah ke ayang</p>
+                    <p>Eyan juga tau kok kalau ayang marah banget sama eyan</p>
+                    <p>Eyan akui eyan salah bangeett :(</p>
+                    <div class="action-area" style="display: flex; flex-direction: column; align-items: center;">
+                        <button class="btn-primary" id="btnMessage1" onclick="revealApology()">lanjut→</button>
+                        <p class="hidden-apology" id="hiddenApology" style="text-align: center;">...Eyan mau minta maaf.</p>
+                    </div>
+                    <button class="btn-primary hidden" id="btnNext1" onclick="nextScene()">lanjut→</button>
+                </div>
+            </section>
+
+            <!-- Scene 3: Mini Game 1 (Mood Booster Game) -->
+            <section class="scene" id="scene-game1">
+                <div class="card game-card">
+                    <h3>Kuis Dulu Yukk Sayang ✨</h3>
+                    <p class="instruction" id="quizQuestion">Jawab jujur Yaa Cantik </p>
+                    <div class="energy-bar-wrap" style="margin-bottom: 8px;">
+                        <div class="energy-bar" id="energyBar" style="width: 33%;"></div>
+                    </div>
+                    <div class="quiz-container" id="quizContainer">
+                        <!-- Dynamic Options -->
+                    </div>
+                    <div class="game-success hidden" id="game1Success">
+                        <button class="btn-primary" onclick="nextScene()">lanjut</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Scene 4: Message 2 (Chat) -->
+            <section class="scene" id="scene-message2">
+                <div class="card chat-card">
+                    <div class="chat-bubble">
+                        <span class="sender" id="senderNameDisplay1">Eyan</span>
+                        <p>Tau ga klo eyan tu sayang bangeet sama ayangg</p>
+                    </div>
+                    <div class="chat-bubble">
+                        <span class="sender" id="senderNameDisplay2">Eyan</span>
+                        <p>Sayangnya tu pakai banget gituuu, pokoknya unlimited klo buat ayangg😋</p>
+                    </div>
+                    <div class="chat-bubble">
+                        <span class="sender" id="senderNameDisplay3">Eyan</span>
+                        <p>jadi pliss kita perbaiki lagii yaa sayang hubungan kita berdua 😞</p>
+                    </div>
+                    <div class="chat-bubble highlight fade-in-slow" id="finalChatBubble">
+                        <p><strong>I LOVE YOU SO MUCH AYANGGG</strong></p>
+                    </div>
+                    <button class="btn-primary" onclick="nextScene()">lanjut →</button>
+                </div>
+            </section>
+
+
+            <!-- Scene 6: Personal Message -->
+            <section class="scene" id="scene-message3">
+                <div class="card note-card">
+                    <h3></h3>
+                    <p>Maaf kalau eyan belum bisa jadi cowok yg ayang pengen</p>
+                    <p>Eyan juga lagi berusaha kok buat jadi lebih baik untuk Ayang</p>
+                    <p>Sekali lagi Eyan minta maaf ya udah bikin kesal Ayangg</p>
+                    <button class="btn-primary" onclick="nextScene()">lanjut →</button>
+                </div>
+            </section>
+
+            <!-- Scene 7: Mini Game 3 (Mood Check) -->
+            <section class="scene" id="scene-game3">
+                <div class="card mood-card">
+                    <h3>Eyan pengen tau dong mood ayang sekaranggg</h3>
+                    <p class="mood-title">seberapa kesel ayang sama eyan?</p>
+                    <div class="mood-display" id="moodDisplay">😐</div>
+                    <input type="range" min="0" max="4" value="0" class="mood-slider" id="moodSlider" oninput="updateMood(this.value)">
+                    <p class="mood-response" id="moodResponse">B aja</p>
+                    <button class="btn-primary" onclick="nextScene()">next -></button>
+                </div>
+            </section>
+
+            <!-- Scene 8: Small Surprise -->
+            <section class="scene" id="scene-surprise">
+                <div class="card surprise-card">
+                    <div class="gift-box" id="giftBox" onclick="openGift()">
+                        <div class="box-lid"></div>
+                        <div class="box-body">🎁</div>
+                        <span class="box-label">buka deh sayang</span>
+                    </div>
+                    <div class="surprise-content hidden" id="surpriseContent">
+                        <div class="polaroid-frame">
+                            <img src="image/aini.jpeg" alt="Aini" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'150\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%232d2d2d\' stroke-width=\'2\'><rect x=\'3\' y=\'3\' width=\'18\' height=\'18\' rx=\'2\'/><circle cx=\'8.5\' cy=\'8.5\' r=\'1.5\'/><path d=\'M21 15l-5-5L5 21\'/></svg>';">
+                            <p class="polaroid-caption">Taraaa! ehh ada bidadari cantiknya eyan yg selalu bikin eyannya senyum teruss nihh 😋💗</p>
+                        </div>
+                        <p><strong></strong></p>
+                        <button class="btn-primary" onclick="nextScene()">lanjut →</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Scene 9: Final Mini Game (Forgiveness) -->
+            <section class="scene" id="scene-final-game">
+                <div class="card forgive-card">
+                    <h3>Jadi sekarang udah dimaafin belom ayaang?</h3>
+                    <p class="big-question"></p>
+                    <div class="forgive-buttons">
+                        <button class="btn-primary" onclick="handleForgive(true)">udah</button>
+                        <button class="btn-secondary" id="btnRefuse" onclick="handleForgive(false)">belum</button>
+                    </div>
+                    <p class="refuse-response" id="refuseResponse"></p>
+                </div>
+            </section>
+
+            <!-- Scene 10: Final Message -->
+            <section class="scene" id="scene-final">
+                <div class="card final-card" id="finalCard">
+                    <p></p>
+                    <p>Makasi ya sayang sudah maafin eyan</p>
+                    <p>Semoga dengan eyan bikin ini mood ayang jadi baikan</p>
+                    <p>jangan mayah mayah teyus cantikknyaa eyaannn</p>
+                    <p>love u sayangkuu yang palingg cantikkkk 💗</p>
+
+                    <!-- Foto Nyempil / Funny Frame -->
+                    <div class="peek-photo-frame">
+                        <img src="image/Eyan.jpeg" alt="Eyan" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%232d2d2d\' stroke-width=\'2\'><circle cx=\'12\' cy=\'8\' r=\'5\'/><path d=\'M20 21a8 8 0 0 0-16 0\'/></svg>';"><br>
+                        <span class="peek-caption">HEHEHE LOPYUUU CANTIK 🥺✌️</span>
+                    </div>
+
+                    <p class="heart-symbol">💗</p>
+                    <button class="btn-text" onclick="closeLetter()">close letter</button>
+                </div>
+                <div class="closed-envelope hidden" id="closedEnvelope">
+                    <p>senyum dong cantikk</p>
+                    <div class="smile-blob"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

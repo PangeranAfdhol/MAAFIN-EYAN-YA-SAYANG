@@ -154,11 +154,11 @@ function updateMood(value) {
     const speech = document.getElementById('characterSpeech');
 
     if (value == 3) {
-        speech.textContent = 'Maaf banget...';
+        speech.textContent = 'aaa Maaf banget sayang...';
     } else if (value == 4) {
-        speech.textContent = 'Aku ngerti...';
+        speech.textContent = 'Maaf Sayang...';
     } else {
-        speech.textContent = 'Hai';
+        speech.textContent = 'Maaf';
     }
 }
 
@@ -212,8 +212,6 @@ function handleForgive(forgiven) {
     } else {
         const messages = [
             'aaa plis tekan tombol "udahh" sayanggg.',
-            'wleee',
-            'Eyan tunggu ya',
             'Pokoknya eyan bakalan tunggu sampe ayang tekan "udahh😜" '
         ];
 
